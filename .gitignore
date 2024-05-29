@@ -1,0 +1,6 @@
+# build artifacts
+*.o
+pish
+
+# tests (not submitted)
+tests/
