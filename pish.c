@@ -93,7 +93,31 @@ void run(struct pish_arg *arg)
  */
 int pish(FILE *fp)
 {
-    // TODO
+    //printf("in pish\n");
+    // assume input does not exceed buffer size
+    char buf[1024];
+    struct pish_arg arg;
+
+    /* TODO:
+     * Figure out how to read input and run commands on a loop.
+     * It should look something like:
+
+            while (prompt() && [TODO] {
+                parse_command(buf, &arg);
+                run(&arg);
+            }
+
+     * The [TODO] is where you read a line from `fp` into `buf`.
+     */
+
+    while (prompt() && fgets(buf, sizeof(buf), fp)) {
+            parse_command(buf, &arg);
+            run(&arg);
+    }
+
+    
+    
+
     return 0;
 }
 
