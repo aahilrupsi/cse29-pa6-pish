@@ -49,7 +49,28 @@ void parse_command(char *command, struct pish_arg *arg)
     // TODO
     // 1. Clear out the arg struct
 
+    for (int i = 0 ; i< MAX_ARGC; i++){
+        arg->argv[i] = NULL;
+    }
+
+    arg->argc = 0; 
+
+
     // 2. Parse the `command` buffer and update arg->argc & arg->argv.
+
+    char *tok = strtok(command, "\t \n"); //use \t\n?
+    
+    while (tok) {
+        //printf("%s \n", tok);
+
+        arg->argv[arg->argc++] = tok;
+        
+
+        tok = strtok(NULL, "\t \n"); //use \t\n?
+    }
+
+    arg->argv[arg->argc] = NULL;
+
 }
 
 /*
