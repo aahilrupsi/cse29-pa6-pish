@@ -125,8 +125,57 @@ int main(int argc, char *argv[])
 {
     FILE *fp;
 
-    /* TODO:
+    /* TODO: 
      * Set up fp to either stdin or an open file.
+     * - If the shell is run without argument (argc == 1), use stdin.
+     * - If the shell is run with 1 argument (argc == 2), use that argument
+     *   as the file path to read from.
+     * - If the shell is run with 2+ arguments, call usage_error() and exit.
+     */
+
+    //printf("%d \n",argc);
+
+    if (argc == 1){
+
+        //stdin
+        fp = stdin;
+        
+         
+    } else {
+
+        if (argc == 2){
+
+            fp = fopen(argv[1], "r");
+            if (fp == NULL){
+                perror("open");
+                return EXIT_FAILURE;
+            }
+
+        } else {
+
+            usage_error();
+            return EXIT_FAILURE;
+
+        }
+
+    }
+
+    if (argc > 1) {
+    script_mode = 1;
+    } else {
+    script_mode = 0;
+    }
+
+    pish(fp);
+
+    if( fp!= stdin){
+        fclose(fp);
+    }
+
+    
+
+    /* TODO:
+     * close fp if it is not stdin.
      */
 
     return EXIT_SUCCESS;
