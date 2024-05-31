@@ -84,7 +84,50 @@ void parse_command(char *command, struct pish_arg *arg)
  */
 void run(struct pish_arg *arg)
 {
-    // TODO
+
+    if (arg->argc == 0){
+        return;
+    } 
+
+    if ( strcmp (arg->argv[0], "exit") == 0 ){
+        if (arg->argc != 1){
+            usage_error();
+        } else {
+            exit(EXIT_SUCCESS);
+        }
+    } else if ( strcmp(arg->argv[0], "history") == 0){
+        if (arg->argc != 1){
+            usage_error();
+        } else {
+            print_history();
+        }
+    } else if ( strcmp(arg->argv[0], "cd") == 0){
+        if (arg->argc != 2) {
+            usage_error();
+
+        } else {
+            if ( chdir(arg->argv[1])!= 0){
+               // usage_error();
+               perror("cd");
+            } else {
+                print_history();
+            }
+        }
+    } else {
+        pid_t pid = fork();
+        if (pid<0){
+            perror("fork"); exit(EXIT_FAILURE);
+        } else if (pid == 0 ){
+            execvp(arg->argv[0], arg->argv);
+            perror("pish");
+            exit(EXIT_FAILURE);
+
+            
+        } else {
+            wait(NULL);
+        }
+    }
+
 }
 
 /*
