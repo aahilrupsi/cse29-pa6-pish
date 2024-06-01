@@ -26,7 +26,24 @@ void add_history(const struct pish_arg *arg)
         set_history_path();
     }
 
-    /*
+    FILE *file = fopen(pish_history_path, "a");
+    if (file == NULL) {
+        return;
+    }
+    for (int i = 0; i < arg->argc; i++) {
+        fprintf(file, "%s", arg->argv[i]);
+        if (i < arg->argc - 1) { //do not put space at last one
+            fprintf(file, " ");
+        }
+    }
+    fprintf(file, "\n"); 
+    
+    
+    fclose(file);
+
+
+
+    /* 
      * TODO:
      * - open (and create if needed) history file at pish_history_path.
      * - write out the command stored in `arg`; argv values are separated
