@@ -42,5 +42,24 @@ void print_history()
     }
 
     /* TODO: read history file and print with index */
+
+    FILE * file = fopen( pish_history_path , "r");
+    if (file==NULL){
+        return; 
+    }
+
+    
+    //ssize_t getline(char **lineptr, size_t *n, FILE *stream);
+    char *lineptr = NULL; 
+    size_t n = 0;
+
+    int idx = 1;
+
+    while(getline(&lineptr, &n, file )!=1){
+        printf("%d %s", idx, lineptr);
+        idx++;
+    }
+
+    free(lineptr); fclose(file);
 }
 
