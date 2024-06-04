@@ -87,7 +87,11 @@ void run(struct pish_arg *arg)
 
     if (arg->argc == 0){
         return;
-    } 
+    }
+
+    if (!script_mode){
+        add_history(arg);
+    }
 
     if ( strcmp (arg->argv[0], "exit") == 0 ){
         if (arg->argc != 1){
