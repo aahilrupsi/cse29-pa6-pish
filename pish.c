@@ -113,8 +113,6 @@ void run(struct pish_arg *arg)
             if ( chdir(arg->argv[1])!= 0){
                // usage_error();
                perror("cd");
-            } else {
-                print_history();
             }
         }
     } else {
