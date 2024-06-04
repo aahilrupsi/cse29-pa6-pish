@@ -72,7 +72,7 @@ void print_history()
 
     int idx = 1;
 
-    while(getline(&lineptr, &n, file )!=1){
+    while(getline(&lineptr, &n, file )!=-1){
         printf("%d %s", idx, lineptr);
         idx++;
     }
